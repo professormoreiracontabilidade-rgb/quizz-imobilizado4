@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz CPC 27 - Questões 1 a 10</title>
+<style>
+:root{
+  --azul:#0b2d5c;
+  --azul2:#174ea6;
+  --claro:#f4f7fb;
+  --verde:#19a463;
+  --vermelho:#d93025;
+  --amarelo:#fff4c2;
+  --texto:#172033;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial, Helvetica, sans-serif;
+  background:linear-gradient(180deg,#eaf2ff 0%,#ffffff 100%);
+  color:var(--texto);
+}
+.container{
+  max-width:760px;
+  margin:auto;
+  padding:16px;
+}
+.header{
+  background:var(--azul);
+  color:#fff;
+  border-radius:18px;
+  padding:20px 16px;
+  text-align:center;
+  box-shadow:0 8px 20px rgba(0,0,0,.18);
+  margin-bottom:16px;
+}
+.header h1{margin:0;font-size:25px;line-height:1.2}
+.header p{margin:8px 0 0;font-size:16px;opacity:.95}
+.card{
+  background:#fff;
+  border-radius:18px;
+  padding:18px;
+  box-shadow:0 6px 18px rgba(0,0,0,.12);
+  margin-bottom:18px;
+  border:1px solid #d8e3f5;
+}
+.badge{
+  display:inline-block;
+  background:var(--azul2);
+  color:#fff;
+  padding:7px 12px;
+  border-radius:999px;
+  font-size:14px;
+  font-weight:bold;
+  margin-bottom:10px;
+}
+.banca{
+  font-weight:bold;
+  color:var(--azul);
+  margin-bottom:10px;
+  font-size:16px;
+}
+.question{
+  font-size:18px;
+  line-height:1.45;
+  font-weight:600;
+  margin-bottom:14px;
+}
+.options{display:grid;gap:10px;margin-top:12px}
+.option{
+  width:100%;
+  border:2px solid #d5def0;
+  background:#f9fbff;
+  padding:14px;
+  border-radius:14px;
+  text-align:left;
+  font-size:17px;
+  line-height:1.35;
+  cursor:pointer;
+  transition:.2s;
+}
+.option:hover{border-color:var(--azul2);transform:translateY(-1px)}
+.option.correct{background:#e9f8f0;border-color:var(--verde);color:#0b6b3e;font-weight:bold}
+.option.wrong{background:#fdeceb;border-color:var(--vermelho);color:#9b1c14;font-weight:bold}
+.feedback{
+  display:none;
+  margin-top:14px;
+  padding:14px;
+  border-radius:14px;
+  font-size:16px;
+  line-height:1.45;
+}
+.feedback.show{display:block}
+.feedback.ok{background:#e9f8f0;border:1px solid var(--verde)}
+.feedback.erro{background:#fdeceb;border:1px solid var(--vermelho)}
+.comment{
+  display:none;
+  margin-top:14px;
+  background:var(--amarelo);
+  border-left:6px solid #f2c200;
+  padding:15px;
+  border-radius:12px;
+  font-size:16.5px;
+  line-height:1.5;
+}
+.comment.show{display:block}
+.nav{
+  position:sticky;
+  bottom:0;
+  background:rgba(255,255,255,.96);
+  padding:12px;
+  border-top:1px solid #d8e3f5;
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  z-index:10;
+}
+.nav button,.topbtn{
+  border:none;
+  background:var(--azul);
+  color:white;
+  padding:12px 16px;
+  border-radius:14px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.topbtn{background:var(--azul2);margin-top:10px;width:100%}
+.hidden{display:none}
+.resultado{
+  background:#ffffff;
+  border-radius:18px;
+  padding:18px;
+  box-shadow:0 6px 18px rgba(0,0,0,.12);
+  text-align:center;
+  margin-bottom:24px;
+}
+.gabarito{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:8px;
+  margin-top:12px;
+}
+.gabarito div{
+  background:#eef4ff;
+  border-radius:12px;
+  padding:10px;
+  font-weight:bold;
+  color:var(--azul);
+}
+@media(max-width:520px){
+  .container{padding:10px}
+  .header h1{font-size:22px}
+  .question{font-size:17px}
+  .option{font-size:16px;padding:13px}
+  .gabarito{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>Professor Moreira</h1>
+    <p>Quiz CPC 27 – Ativo Imobilizado<br>Questões 1 a 10 – Estilo FGV/CFC</p>
+  </div>
+
+  <div id="quiz"></div>
+
+  <div class="resultado" id="resultado">
+    <h2>Gabarito Final</h2>
+    <p>Confira as respostas corretas:</p>
+    <div class="gabarito">
+      <div>1-C</div><div>2-B</div><div>3-D</div><div>4-B</div><div>5-C</div>
+      <div>6-B</div><div>7-C</div><div>8-B</div><div>9-C</div><div>10-B</div>
+    </div>
+    <button class="topbtn" onclick="reiniciar()">Reiniciar Quiz</button>
+  </div>
+</div>
+
+<div class="nav">
+  <button onclick="voltar()">◀ Voltar</button>
+  <button onclick="avancar()">Avançar ▶</button>
+</div>
+
+<script>
+const questoes = [
+{
+ n:1,
+ banca:'FGV – CPC 27',
+ q:'O Pronunciamento Técnico CPC 27 define o tratamento contábil para ativos imobilizados. No entanto, sua aplicação NÃO abrange certos tipos de ativos. Assinale a alternativa que apresenta um ativo que está FORA do escopo do CPC 27.',
+ op:['A) Imóveis utilizados para fins administrativos.','B) Equipamentos de segurança e proteção ambiental.','C) Ativos biológicos relacionados à atividade agrícola que não sejam plantas portadoras.','D) Plantas portadoras utilizadas na produção de produtos agrícolas.','E) Peças de reposição e sobressalentes que serão usados por mais de um período.'],
+ g:'C',
+ c:'O CPC 27 disciplina a contabilização dos ativos imobilizados, mas não se aplica aos ativos biológicos relacionados à atividade agrícola, que são tratados pelo CPC 29. A exceção são as plantas portadoras, que entram no CPC 27. Portanto, ativo biológico comum fica fora do CPC 27; planta portadora fica dentro do CPC 27.'
+},
+{
+ n:2,
+ banca:'FGV – CPC 27',
+ q:'Determinada entidade adquiriu novos equipamentos de segurança para sua fábrica, por exigência da legislação ambiental. Tais equipamentos não geram benefícios econômicos diretos de forma isolada. Sobre o reconhecimento desses itens no ativo imobilizado, é correto afirmar que:',
+ op:['A) Não podem ser reconhecidos como ativo, devendo ser lançados como despesa.','B) Qualificam-se para reconhecimento como ativo, pois permitem que a entidade obtenha benefícios econômicos futuros de outros ativos relacionados.','C) Só podem ser reconhecidos se a entidade provar aumento direto na produção.','D) Devem ser reconhecidos como passivo contingente.','E) Devem ser imobilizados apenas pelo seu valor residual.'],
+ g:'B',
+ c:'O CPC 27 permite o reconhecimento de itens adquiridos por razões de segurança ou ambientais. Mesmo que eles não gerem benefícios econômicos diretos isoladamente, eles permitem que a entidade continue utilizando outros ativos e obtenha benefícios econômicos futuros. Por isso, qualificam-se como ativo imobilizado.'
+},
+{
+ n:3,
+ banca:'FGV – CPC 27',
+ q:'Uma empresa incorreu em diversos gastos durante a instalação de uma nova máquina. Qual dos gastos abaixo NÃO deve ser incluído no custo do ativo imobilizado?',
+ op:['A) Custos de preparação do local.','B) Frete e manuseio para recebimento do bem.','C) Custos de instalação e montagem.','D) Custos da transferência das atividades para novo local (incluindo custos de treinamento).','E) Honorários profissionais de engenheiros relativos à montagem.'],
+ g:'D',
+ c:'Entram no custo do imobilizado os gastos diretamente atribuíveis para colocar o ativo no local e nas condições de funcionamento pretendidas, como preparação do local, frete, manuseio, instalação, montagem e honorários técnicos. Já custos de transferência de atividades, mudança de local e treinamento não compõem o custo do ativo; são despesas do período.'
+},
+{
+ n:4,
+ banca:'FGV – CPC 27',
+ q:'A Indústria Beta comprou uma máquina complexa. Após a máquina ser instalada e testada (pronta para uso), a empresa decidiu deixá-la ociosa por três meses até que a demanda pelo produto aumentasse. Os custos incorridos pela entidade na manutenção do ativo durante esse período de ociosidade devem ser:',
+ op:['A) Capitalizados, aumentando o valor do ativo imobilizado.','B) Reconhecidos no resultado do período em que ocorrerem.','C) Adicionados ao valor depreciável do bem.','D) Diferidos para apropriação apenas quando a máquina entrar em operação.','E) Subtraídos do valor residual da máquina.'],
+ g:'B',
+ c:'A capitalização dos custos termina quando o ativo está no local e nas condições operacionais pretendidas pela administração. Depois que o ativo está pronto para uso, gastos decorrentes de ociosidade ou manutenção nesse período não aumentam o custo do imobilizado. Devem ser reconhecidos como despesa no resultado.'
+},
+{
+ n:5,
+ banca:'FGV – CPC 27',
+ q:'Uma entidade adquiriu um equipamento com prazo de pagamento de 24 meses, prazo este que excede as condições normais de crédito (que seria à vista). Em relação à mensuração do custo desse ativo, assinale a correta:',
+ op:['A) O custo deve ser o valor total dos pagamentos parcelados.','B) A diferença entre o preço equivalente à vista e o total dos pagamentos deve ser capitalizada no custo do bem.','C) O custo equivale ao preço à vista, e a diferença para o valor total é reconhecida como despesa com juros ao longo do período.','D) O ativo só será reconhecido quando a última parcela for paga.','E) A mensuração será feita pelo valor justo ao final do contrato.'],
+ g:'C',
+ c:'Quando o pagamento é feito em prazo superior às condições normais de crédito, o ativo deve ser reconhecido pelo preço equivalente à vista. A diferença entre o preço à vista e o total das parcelas representa encargo financeiro, sendo reconhecida como despesa com juros ao longo do prazo, salvo situações específicas de capitalização de custos de empréstimos.'
+},
+{
+ n:6,
+ banca:'FGV – CPC 27',
+ q:'Em relação às operações de permuta de ativos imobilizados, se a operação tiver natureza comercial e os valores justos puderem ser mensurados, o ativo adquirido deve ser mensurado pelo:',
+ op:['A) Valor contábil do ativo cedido.','B) Valor justo do ativo cedido, a não ser que o valor justo do ativo recebido seja mais evidente.','C) Valor contábil do ativo recebido.','D) Valor residual do ativo cedido.','E) Valor depreciável médio de mercado.'],
+ g:'B',
+ c:'Na permuta de ativos com natureza comercial, o custo do ativo recebido é mensurado pelo valor justo. Quando o valor justo do ativo cedido e do ativo recebido puderem ser mensurados com segurança, usa-se normalmente o valor justo do ativo cedido, exceto quando o valor justo do ativo recebido for mais evidente.'
+},
+{
+ n:7,
+ banca:'FGV – CPC 27',
+ q:'Segundo o CPC 27, se a empresa brasileira adotar o Método da Reavaliação (desde que permitido por lei) para um edifício, o que ocorrerá se o valor contábil do ativo aumentar em virtude dessa reavaliação?',
+ op:['A) O aumento é creditado integralmente no resultado do exercício como receita operacional.','B) O aumento é reconhecido como passivo exigível a longo prazo.','C) O aumento deve ser creditado diretamente à conta própria do patrimônio líquido.','D) O aumento é usado para reduzir diretamente as perdas por impairment de outros ativos.','E) O aumento será diferido por 5 anos.'],
+ g:'C',
+ c:'Pelo modelo de reavaliação, quando permitido, o aumento no valor contábil do ativo em virtude de reavaliação é reconhecido diretamente no patrimônio líquido, em conta própria. Somente haverá reflexo no resultado se o aumento representar reversão de decréscimo anteriormente reconhecido no resultado para o mesmo ativo.'
+},
+{
+ n:8,
+ banca:'FGV – CPC 27',
+ q:'A companhia de aviação Alfa possui aeronaves com alto custo de aquisição. Os motores dessas aeronaves possuem vida útil diferente da estrutura principal (célula) e custo muito significativo. Conforme o CPC 27, a empresa deve:',
+ op:['A) Depreciar a aeronave como um único componente pela vida útil média.','B) Depreciar os motores e a estrutura separadamente.','C) Depreciar apenas a estrutura principal, lançando os motores como despesa de manutenção.','D) Tratar os motores como ativo intangível.','E) Depreciar a aeronave pela vida útil fiscal máxima permitida, ignorando componentes.'],
+ g:'B',
+ c:'O CPC 27 determina que cada componente de um item do imobilizado com custo significativo em relação ao custo total deve ser depreciado separadamente. Essa regra é chamada de componentização. Como motores e estrutura principal têm vidas úteis diferentes e valores relevantes, devem ser depreciados separadamente.'
+},
+{
+ n:9,
+ banca:'FGV – CPC 27',
+ q:'Assinale a alternativa correta quanto ao início da depreciação de um ativo imobilizado.',
+ op:['A) A depreciação se inicia na data de emissão da nota fiscal de compra.','B) A depreciação se inicia quando o ativo efetivamente começa a produzir ou gerar receita.','C) A depreciação se inicia quando o ativo está disponível para uso (no local e em condição de funcionamento na forma pretendida).','D) A depreciação se inicia após o pagamento da primeira parcela de financiamento.','E) A depreciação se inicia apenas no exercício social seguinte ao da aquisição.'],
+ g:'C',
+ c:'A depreciação começa quando o ativo está disponível para uso, isto é, quando se encontra no local e nas condições necessárias para funcionar da forma pretendida pela administração. Não depende da data da nota fiscal, do pagamento, do início da geração de receita nem do exercício seguinte.'
+},
+{
+ n:10,
+ banca:'FGV – CPC 27',
+ q:'Uma máquina industrial, que é depreciada pelo método linear, apresentou falhas e precisou ficar ociosa por seis meses para a substituição de peças não essenciais. O que ocorre com a depreciação durante esse período ocioso?',
+ op:['A) Ela é suspensa e retorna apenas quando a máquina voltar a operar.','B) Ela continua normalmente, não cessando pelo simples fato de o ativo estar ocioso.','C) Ela é recalculada com base nas unidades produzidas durante a ociosidade (zero).','D) O bem é baixado temporariamente.','E) A depreciação do período ocioso é transferida para o ativo intangível.'],
+ g:'B',
+ c:'A depreciação não cessa simplesmente porque o ativo está ocioso ou retirado temporariamente do uso normal. No método linear, ela continua normalmente, salvo se o ativo estiver totalmente depreciado ou classificado como mantido para venda. Pelo método de unidades produzidas, a despesa poderia ser zero quando não houver produção.'
+}
+];
+
+let atual = 0;
+const quiz = document.getElementById('quiz');
+const resultado = document.getElementById('resultado');
+
+function letra(i){ return ['A','B','C','D','E'][i]; }
+
+function render(){
+  resultado.style.display = atual >= questoes.length ? 'block' : 'none';
+  quiz.innerHTML = '';
+  if(atual >= questoes.length){ window.scrollTo({top:0,behavior:'smooth'}); return; }
+  const item = questoes[atual];
+  const card = document.createElement('div');
+  card.className='card';
+  card.innerHTML = `
+    <div class="badge">Questão ${item.n} de 10</div>
+    <div class="banca">${item.banca}</div>
+    <div class="question">${item.q}</div>
+    <div class="options">
+      ${item.op.map((o,i)=>`<button class="option" onclick="responder(this,'${letra(i)}','${item.g}',${item.n})">${o}</button>`).join('')}
+    </div>
+    <div class="feedback" id="fb${item.n}"></div>
+    <div class="comment" id="cm${item.n}"><strong>Comentário completo:</strong><br>${item.c}</div>
+  `;
+  quiz.appendChild(card);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function responder(btn, resp, gab, n){
+  const botoes = btn.parentElement.querySelectorAll('.option');
+  botoes.forEach(b=>{
+    b.disabled=true;
+    if(b.textContent.trim().startsWith(gab + ')')) b.classList.add('correct');
+  });
+  const fb = document.getElementById('fb'+n);
+  const cm = document.getElementById('cm'+n);
+  if(resp===gab){
+    btn.classList.add('correct');
+    fb.className='feedback ok show';
+    fb.innerHTML='✅ Correto! Gabarito: <strong>'+gab+'</strong>.';
+  }else{
+    btn.classList.add('wrong');
+    fb.className='feedback erro show';
+    fb.innerHTML='❌ Incorreto. O gabarito correto é: <strong>'+gab+'</strong>.';
+  }
+  cm.classList.add('show');
+}
+function avancar(){ if(atual < questoes.length){ atual++; render(); } }
+function voltar(){ if(atual > 0){ atual--; render(); } }
+function reiniciar(){ atual=0; render(); }
+render();
+</script>
+</body>
+</html>
